@@ -39,13 +39,15 @@ src/data/weddingData.js
 
 Ahí puedes cambiar nombres, fecha, horarios, textos, dirección, enlaces y datos de regalo.
 
-Las imágenes están en:
+Las imágenes públicas están en:
 
 ```text
-public/images/
+data/public/
 ```
 
 Puedes sustituirlas sin cambiar el código, manteniendo los mismos nombres.
+
+Los materiales de trabajo y archivos privados se conservan en `data/private/` y no se publican ni se suben al repositorio.
 
 ## RSVP
 

@@ -1,4 +1,4 @@
-const imagePath = (filename) => `${import.meta.env.BASE_URL}images/${filename}`;
+const imagePath = (filename) => `${import.meta.env.BASE_URL}${filename}`;
 
 export const wedding = {
   couple: "Camila 🤍 Emilio",

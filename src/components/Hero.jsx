@@ -5,7 +5,6 @@ export function Hero() {
 
   return (
     <section id="top" className="hero">
-      <div className="hero-brand">C <span>♥</span> E</div>
       <div className="hero-content">
         <h1><strong>{wedding.bride}</strong><br /><span>&</span><br /><em>{wedding.groom}</em></h1>
         <p className="date">{wedding.displayDate}</p>

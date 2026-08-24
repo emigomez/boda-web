@@ -14,7 +14,6 @@ export function Gift() {
       </button>
       {open && (
         <div className="gift-details">
-          <strong>{wedding.gift.holder}</strong>
           <span>{wedding.gift.iban}</span>
         </div>
       )}
