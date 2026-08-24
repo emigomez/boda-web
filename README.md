@@ -1,56 +1,83 @@
-# Camila & Emilio — Web de boda
+# Camila & Emilio | Web de boda
 
-Web creada con React + Vite.
+Web de boda de Camila y Emilio, creada con React y Vite. Incluye:
 
-## Ejecutar localmente
+- Fecha y cuenta atrás hasta la boda.
+- Historia de la pareja y galería de fotos.
+- Información de la finca, horarios, transporte, alojamiento y dress code.
+- Reproductor de música.
+- Formulario de confirmación de asistencia (RSVP).
+- Datos para el regalo.
+
+## Requisitos
+
+- Node.js 18 o superior.
+- npm.
+
+## Desarrollo local
+
+Instala las dependencias y arranca Vite:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre la dirección que muestre Vite.
+Abre la dirección que muestre Vite, normalmente `http://localhost:5173/boda-web/`.
 
-## Probar desde el móvil
+Para probar la web desde un móvil, conecta ambos dispositivos a la misma red Wi-Fi y abre la dirección de red que aparece en la salida de Vite. En Windows puede ser necesario permitir Vite en el firewall para redes privadas.
 
-Conecta el móvil y el ordenador a la misma red Wi-Fi y ejecuta:
+## Producción
 
-```bash
-npm run dev
-```
+Web publicada: https://emigomez.github.io/boda-web/
 
-Busca en la salida de Vite una dirección de red parecida a `http://192.168.1.20:5173/` y ábrela desde el móvil. Si Windows muestra un aviso del firewall, permite el acceso para redes privadas.
-
-## Crear la versión de producción
+Genera la versión optimizada:
 
 ```bash
 npm run build
 ```
 
-La carpeta `dist` será la versión lista para publicar.
+El resultado se crea en `dist/`. Para previsualizarlo localmente:
 
-## Personalizar
-
-La mayor parte de la información está en:
-
-```text
-src/data/weddingData.js
+```bash
+npm run preview
 ```
 
-Ahí puedes cambiar nombres, fecha, horarios, textos, dirección, enlaces y datos de regalo.
+La aplicación está configurada con la base `/boda-web/`, adecuada para publicarla en GitHub Pages bajo ese nombre de repositorio. Si se publica en otra ruta, actualiza `base` en `vite.config.js`.
 
-Las imágenes públicas están en:
+## Personalización
+
+La información principal de la boda está en `src/data/weddingData.js`. Allí se pueden modificar nombres, fecha, textos, horarios, ubicación, enlaces, fecha límite del RSVP y datos del regalo.
+
+Los recursos que se sirven públicamente están en `data/public/` porque `vite.config.js` la define como `publicDir`. Las rutas de las imágenes y de la música se construyen con `import.meta.env.BASE_URL`, por lo que deben conservarse los nombres de archivo al sustituir recursos.
+
+Los materiales de trabajo se guardan en `data/private/` y no forman parte de la web pública.
+
+## RSVP y Google Sheets
+
+El formulario envía las respuestas al valor `formEndpoint` de `src/data/weddingData.js`. El proyecto incluye el script de Google Apps Script en `docs/google-sheets-rsvp.gs`; este script recibe los campos del formulario y los añade a la primera hoja de una spreadsheet.
+
+Para configurar otra hoja:
+
+1. Crea o abre una spreadsheet de Google.
+2. En Extensiones, abre Apps Script y pega el contenido de `docs/google-sheets-rsvp.gs`.
+3. Sustituye el identificador de spreadsheet de `openById(...)` por el de tu hoja.
+4. Despliega el proyecto como aplicación web con acceso para quien tenga el enlace.
+5. Copia la URL `/exec` del despliegue en `formEndpoint`.
+
+Si `formEndpoint` queda vacío, el formulario guarda las respuestas únicamente en `localStorage` del navegador.
+
+## Estructura
 
 ```text
-data/public/
+src/
+	components/       Componentes de la web
+	data/              Contenido editable de la boda
+	App.jsx            Composición principal
+	styles.css         Estilos globales
+data/
+	public/            Imágenes y música servidas por Vite
+	private/           Materiales no públicos
+docs/
+	google-sheets-rsvp.gs
 ```
-
-Puedes sustituirlas sin cambiar el código, manteniendo los mismos nombres.
-
-Los materiales de trabajo y archivos privados se conservan en `data/private/` y no se publican ni se suben al repositorio.
-
-## RSVP
-
-Por defecto el formulario guarda una copia local en el navegador para que el proyecto funcione sin backend.
-
-Para recibir respuestas reales, cambia `formEndpoint` en `src/data/weddingData.js` por un endpoint propio (por ejemplo, un backend, Google Apps Script, Supabase Edge Function, etc.).

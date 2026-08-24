@@ -127,10 +127,15 @@ export function RSVP() {
           <span>Mensaje para la pareja</span>
           <textarea name="message" value={form.message} onChange={update} placeholder="Escribe tu mensaje" aria-label="Mensaje" />
         </label>
+        {status && (
+          <div className={`form-status form-status-${status.type}`} role={status.type === "error" ? "alert" : "status"}>
+            <strong>{status.type === "error" ? "Revisa el formulario" : "Respuesta enviada"}</strong>
+            <span>{status.message}</span>
+          </div>
+        )}
         <button className="button submit" type="submit">ENVIAR</button>
       </form>
       <p className="form-note">* Por favor, confirma tu asistencia antes del {wedding.rsvpDeadline}.</p>
-      {status && <p className={`form-status form-status-${status.type}`} role="status">{status.message}</p>}
     </section>
   );
 }
