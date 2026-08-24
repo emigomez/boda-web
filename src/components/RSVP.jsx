@@ -78,11 +78,11 @@ export function RSVP() {
           <input name="name" value={form.name} onChange={update} placeholder="Escribe tu nombre y apellidos" aria-label="Nombre y apellidos" aria-required="true" />
         </label>
         <label className="rsvp-field">
-          <span>Dinos si vienes *</span>
+          <span>¿Vas a venir? *</span>
           <select name="attendance" value={form.attendance} onChange={update} aria-label="Asistencia" aria-required="true">
             <option value="">Selecciona una opción</option>
-            <option value="Sí">Sí, asistiré</option>
-            <option value="No">No podré asistir</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
           </select>
         </label>
         {form.attendance !== "No" && (

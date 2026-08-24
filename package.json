@@ -13,5 +13,8 @@
     "react": "latest",
     "react-dom": "latest",
     "vite": "latest"
+  },
+  "devDependencies": {
+    "heic-convert": "^2.1.0"
   }
 }

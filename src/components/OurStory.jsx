@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const storyImages = import.meta.glob("../../data/public/nosotros/*.{jpg,jpeg,png,webp,avif}", {
   eager: true,
@@ -21,56 +21,121 @@ const photos = Object.entries(storyImages)
 
 export function OurStory() {
   const carouselPhotos = photos.length > 1 ? [...photos, ...photos, ...photos] : photos;
-  const [activePhoto, setActivePhoto] = useState(photos.length > 1 ? photos.length : 0);
-  const [dragOffset, setDragOffset] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const [transitionDuration, setTransitionDuration] = useState(.75);
-  const dragRef = useRef({ startX: 0, lastX: 0, lastTime: 0, velocity: 0 });
+  const [activePhoto, setActivePhoto] = useState(0);
+  const carouselRef = useRef(null);
+  const cycleWidthRef = useRef(0);
+  const isAdjustingRef = useRef(false);
+  const dragRef = useRef(null);
 
   const handlePointerDown = (event) => {
-    dragRef.current = { startX: event.clientX, lastX: event.clientX, lastTime: performance.now(), velocity: 0 };
-    setIsDragging(true);
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (!event.isPrimary || event.button > 0) return;
+
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startScrollLeft: carouselRef.current.scrollLeft,
+      isDragging: false
+    };
+    carouselRef.current.setPointerCapture(event.pointerId);
   };
 
   const handlePointerMove = (event) => {
-    if (!isDragging) return;
+    const drag = dragRef.current;
+    const carousel = carouselRef.current;
+    if (!drag || drag.pointerId !== event.pointerId || !carousel) return;
 
-    const now = performance.now();
-    const elapsed = Math.max(now - dragRef.current.lastTime, 1);
-    dragRef.current.velocity = (event.clientX - dragRef.current.lastX) / elapsed;
-    dragRef.current.lastX = event.clientX;
-    dragRef.current.lastTime = now;
-    setDragOffset(event.clientX - dragRef.current.startX);
+    const distance = event.clientX - drag.startX;
+    if (!drag.isDragging && Math.abs(distance) < 8) return;
+
+    drag.isDragging = true;
+    event.preventDefault();
+    carousel.scrollLeft = drag.startScrollLeft - distance;
   };
 
-  const finishDrag = (event) => {
-    if (!isDragging) return;
+  const handlePointerUp = (event) => {
+    const drag = dragRef.current;
+    const carousel = carouselRef.current;
+    if (!drag || drag.pointerId !== event.pointerId || !carousel) return;
 
-    const distance = event.clientX - dragRef.current.startX;
-    const speed = Math.abs(dragRef.current.velocity);
-    const threshold = Math.max(35, Math.min(110, 85 - speed * 120));
-    const direction = distance < -threshold ? 1 : distance > threshold ? -1 : 0;
-    const steps = speed > .9 || Math.abs(distance) > 260 ? 2 : 1;
-    const nextPhoto = Math.max(0, Math.min(carouselPhotos.length - 1, activePhoto + direction * steps));
-
-    setTransitionDuration(Math.max(.28, Math.min(.8, .68 - speed * .3)));
-    setActivePhoto(nextPhoto);
-    setDragOffset(0);
-    setIsDragging(false);
-    event.currentTarget.releasePointerCapture?.(event.pointerId);
-  };
-
-  const handleCarouselTransitionEnd = () => {
-    if (photos.length < 2) return;
-
-    if (activePhoto < photos.length || activePhoto >= photos.length * 2) {
-      const realPhoto = activePhoto < photos.length ? activePhoto + photos.length : activePhoto - photos.length;
-      setTransitionDuration(0);
-      setActivePhoto(realPhoto);
-      window.requestAnimationFrame(() => setTransitionDuration(.75));
+    if (drag.isDragging) {
+      const slides = carousel.querySelectorAll(".story-slide");
+      const closestSlide = [...slides].reduce((closest, slide) => (
+        Math.abs(slide.offsetLeft - carousel.scrollLeft) < Math.abs(closest.offsetLeft - carousel.scrollLeft)
+          ? slide
+          : closest
+      ), slides[0]);
+      closestSlide?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
     }
+
+    carousel.releasePointerCapture(event.pointerId);
+    dragRef.current = null;
   };
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel || photos.length < 2) return undefined;
+
+    const updateCycle = (preservePosition = false) => {
+      const slides = carousel.querySelectorAll(".story-slide");
+      if (slides.length < photos.length * 2) return;
+
+      const slideWidth = carousel.clientWidth - (window.innerWidth < 760 ? 16 : 0);
+      slides.forEach((slide) => {
+        slide.style.flexBasis = `${slideWidth}px`;
+      });
+
+      const cycleWidth = slides[photos.length].offsetLeft - slides[0].offsetLeft;
+      const previousCycle = cycleWidthRef.current;
+      cycleWidthRef.current = cycleWidth;
+
+      if (!preservePosition || !previousCycle) {
+        carousel.style.scrollBehavior = "auto";
+        carousel.scrollLeft = cycleWidth;
+      } else {
+        carousel.scrollLeft += cycleWidth - previousCycle;
+      }
+      requestAnimationFrame(() => {
+        carousel.style.scrollBehavior = "";
+      });
+    };
+
+    const handleScroll = () => {
+      if (isAdjustingRef.current || !cycleWidthRef.current) return;
+
+      const cycleWidth = cycleWidthRef.current;
+      if (carousel.scrollLeft < cycleWidth * .5 || carousel.scrollLeft > cycleWidth * 2.5) {
+        isAdjustingRef.current = true;
+        carousel.style.scrollBehavior = "auto";
+        carousel.scrollLeft += carousel.scrollLeft < cycleWidth * .5 ? cycleWidth : -cycleWidth;
+        requestAnimationFrame(() => {
+          carousel.style.scrollBehavior = "";
+          isAdjustingRef.current = false;
+        });
+      }
+
+      const slides = carousel.querySelectorAll(".story-slide");
+      let closestIndex = 0;
+      let closestDistance = Infinity;
+      slides.forEach((slide, index) => {
+        const distance = Math.abs(slide.offsetLeft - carousel.scrollLeft);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
+      setActivePhoto(closestIndex % photos.length);
+    };
+
+    updateCycle();
+    const observer = new ResizeObserver(() => updateCycle(true));
+    observer.observe(carousel);
+    carousel.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      carousel.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
     <section id="nosotros" className="story section">
@@ -86,14 +151,15 @@ export function OurStory() {
       </div>
 
       <div
-        className={`story-carousel${isDragging ? " is-dragging" : ""}`}
+        className="story-carousel"
         aria-label="Galería de nuestra historia"
+        ref={carouselRef}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        onPointerUp={finishDrag}
-        onPointerCancel={finishDrag}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
       >
-        <div className="story-carousel-track" onTransitionEnd={handleCarouselTransitionEnd} style={{ transform: `translate3d(calc(7% - ${activePhoto * 86}% - ${activePhoto * 12}px + ${dragOffset}px), 0, 0)`, transitionDuration: `${transitionDuration}s` }}>
+        <div className="story-carousel-track">
           {carouselPhotos.map((photo, index) => (
             <figure className="story-slide" key={`${photo.src}-${index}`}>
               <img src={photo.src} alt={photo.alt} loading="lazy" />
@@ -101,6 +167,14 @@ export function OurStory() {
           ))}
         </div>
       </div>
+      {photos.length > 1 && (
+        <div className="story-carousel-status" aria-live="polite">
+          <span>{activePhoto + 1} / {photos.length}</span>
+          <span className="story-carousel-progress" aria-hidden="true">
+            <span style={{ width: `${((activePhoto + 1) / photos.length) * 100}%` }} />
+          </span>
+        </div>
+      )}
 
     </section>
   );
