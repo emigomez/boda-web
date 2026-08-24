@@ -129,7 +129,8 @@ export function RSVP() {
         </label>
         {status && (
           <div className={`form-status form-status-${status.type}`} role={status.type === "error" ? "alert" : "status"}>
-            <strong>{status.type === "error" ? "Revisa el formulario" : "Respuesta enviada"}</strong>
+            <span className="form-status-icon" aria-hidden="true">{status.type === "error" ? "!" : "✓"}</span>
+            <strong>{status.type === "error" ? "¡Falta algo!" : "¡Todo enviado!"}</strong>
             <span>{status.message}</span>
           </div>
         )}
