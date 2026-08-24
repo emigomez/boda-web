@@ -1,16 +1,17 @@
 import { wedding } from "../data/weddingData";
 
 const infoIllustrations = {
-  parking: `${import.meta.env.BASE_URL}emoticonos%20amarillo%20parking.png`,
-  autobus: `${import.meta.env.BASE_URL}emoticonos%20amarillo%20bus.png`,
-  alojamiento: `${import.meta.env.BASE_URL}emoticonos%20amarillo%20chiscon.png`,
-  dresscode: `${import.meta.env.BASE_URL}emoticonos%20amarillo%20traje.png`
+  parking: `${import.meta.env.BASE_URL}emoticono%20parking.png`,
+  autobus: `${import.meta.env.BASE_URL}emoticono%20bus.png`,
+  alojamiento: `${import.meta.env.BASE_URL}emoticono%20chiscon.png`,
+  dresscode: `${import.meta.env.BASE_URL}emoticono%20traje.png`
 };
 
 export function Info() {
   return (
     <section id="info" className="info section">
       <p className="eyebrow">Detalles prácticos</p>
+      <h2>Todo lo que necesitas saber</h2>
       <div className="info-grid">
         {wedding.info.map((item) => (
           <article id={item.id} key={item.title}>

@@ -8,6 +8,7 @@ import { Timeline } from "./components/Timeline";
 import { Info } from "./components/Info";
 import { RSVP } from "./components/RSVP";
 import { Footer } from "./components/Footer";
+import { MusicPlayer } from "./components/MusicPlayer";
 
 export default function App() {
   useEffect(() => {
@@ -64,6 +65,7 @@ export default function App() {
       <div className="line-art section-divider" aria-hidden="true">✦</div>
       <RSVP />
       <Footer />
+      <MusicPlayer />
     </>
   );
 }

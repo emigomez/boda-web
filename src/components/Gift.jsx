@@ -14,7 +14,13 @@ export function Gift() {
       </button>
       {open && (
         <div className="gift-details">
+          <span className="gift-label">Titulares</span>
+          {wedding.gift.holders.map((holder) => <span key={holder}>{holder}</span>)}
+          <span className="gift-label">IBAN</span>
           <span>{wedding.gift.iban}</span>
+          <span className="gift-spark gift-spark-one" aria-hidden="true">✦</span>
+          <span className="gift-spark gift-spark-two" aria-hidden="true">✦</span>
+          <span className="gift-spark gift-spark-three" aria-hidden="true">✦</span>
         </div>
       )}
     </section>
