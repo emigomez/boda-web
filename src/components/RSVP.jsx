@@ -34,6 +34,9 @@ export function RSVP() {
     if (!form.name.trim()) missingFields.push("tu nombre y apellidos");
     if (!form.attendance) missingFields.push("si vienes o no");
     if (form.attendance === "Sí" && !form.companion) missingFields.push("si vienes con acompañante");
+    if (form.attendance === "Sí" && form.companion === "Sí" && Number(form.adults || 0) + Number(form.children || 0) < 1) {
+      missingFields.push("al menos un acompañante adulto o infantil");
+    }
     if (form.attendance === "Sí" && !form.bus) missingFields.push("el autobús");
 
     if (missingFields.length > 0) {
@@ -109,7 +112,7 @@ export function RSVP() {
               <input name="allergies" value={form.allergies} onChange={update} placeholder="Indícanos cuáles" aria-label="Intolerancias o alergias de todos los asistentes" />
             </label>
             <label className="rsvp-field">
-              <span>Autobús</span>
+              <span>Autobús *</span>
               <select name="bus" value={form.bus} onChange={update} aria-required="true">
                 <option value="">Selecciona una opción</option>
                 <option value="No">No</option>
