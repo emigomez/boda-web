@@ -6,3 +6,5 @@ dist
 *.zip
 NUL
 _NUL
+versions
+data/private

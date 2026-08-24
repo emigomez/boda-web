@@ -1,3 +1,5 @@
+const imagePath = (filename) => `${import.meta.env.BASE_URL}images/${filename}`;
+
 export const wedding = {
   couple: "Camila 🤍 Emilio",
   bride: "Camila",
@@ -13,11 +15,11 @@ export const wedding = {
       { year: "Hoy", title: "Una familia de cinco", text: "Kora, Ekko y Maki completan el equipo." }
     ],
     photos: [
-      { src: "/images/nosotros-costa.jpg", alt: "Camila y Emilio junto al mar", caption: "Perdernos para encontrarnos" },
-      { src: "/images/nosotros-venecia.jpg", alt: "Camila y Emilio viajando por una ciudad", caption: "Viajar siempre juntos" },
-      { src: "/images/nosotros-egipto.jpg", alt: "Camila y Emilio descubriendo un lugar nuevo", caption: "Curiosidad por el mundo" },
-      { src: "/images/nosotros-aventura.jpg", alt: "Camila y Emilio en una aventura", caption: "Historias que contar" },
-      { src: "/images/nosotros-kora.jpg", alt: "Camila y Emilio con Kora", caption: "La pedida" }
+      { src: imagePath("nosotros-costa.jpg"), alt: "Camila y Emilio junto al mar", caption: "Perdernos para encontrarnos" },
+      { src: imagePath("nosotros-venecia.jpg"), alt: "Camila y Emilio viajando por una ciudad", caption: "Viajar siempre juntos" },
+      { src: imagePath("nosotros-egipto.jpg"), alt: "Camila y Emilio descubriendo un lugar nuevo", caption: "Curiosidad por el mundo" },
+      { src: imagePath("nosotros-aventura.jpg"), alt: "Camila y Emilio en una aventura", caption: "Historias que contar" },
+      { src: imagePath("nosotros-kora.jpg"), alt: "Camila y Emilio con Kora", caption: "La pedida" }
     ],
   },
   venue: {
