@@ -5,25 +5,28 @@ const audioPath = `${import.meta.env.BASE_URL}hare-lo-que-pueda.mp3`;
 export function MusicPlayer() {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  // Solo autoarrancamos hasta la primera vez que suena. Si la persona
+  // pausa a propósito, ningún toque posterior vuelve a encenderla.
+  const autoStartRef = useRef(true);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return undefined;
 
-    const handlePlay = () => setIsPlaying(true);
+    const handlePlay = () => {
+      autoStartRef.current = false;
+      setIsPlaying(true);
+    };
     const handlePause = () => setIsPlaying(false);
     audio.addEventListener("play", handlePlay);
     audio.addEventListener("pause", handlePause);
 
-    // La música suena siempre: intento al entrar y, si el navegador lo
-    // bloquea, arranca con el primer toque o tecla en cualquier sitio.
     const startOnInteraction = () => {
-      if (audio.paused) audio.play().catch(() => {});
+      if (autoStartRef.current && audio.paused) audio.play().catch(() => {});
     };
     audio.play().catch(() => {});
     document.addEventListener("pointerdown", startOnInteraction);
     document.addEventListener("keydown", startOnInteraction);
-
 
     return () => {
       audio.removeEventListener("play", handlePlay);
@@ -36,7 +39,7 @@ export function MusicPlayer() {
   const toggleMusic = () => {
     const audio = audioRef.current;
     if (!audio) return;
-
+    autoStartRef.current = false;
     if (audio.paused) {
       audio.play().catch(() => setIsPlaying(false));
     } else {
@@ -55,7 +58,8 @@ export function MusicPlayer() {
         aria-label={isPlaying ? "Pausar música" : "Reproducir música"}
         title={isPlaying ? "Pausar música" : "Reproducir música"}
       >
-        <span className="music-icon" aria-hidden="true">{isPlaying ? "♫" : "♪"}</span>
+        <span aria-hidden="true">{isPlaying ? "❚❚" : "▶"}</span>
+        <span className="music-nav-label">Música</span>
       </button>
     </span>
   );

@@ -73,3 +73,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offse
 .story-carousel-controls button:disabled{opacity:.35;cursor:default}
 
 .gift-note{font-size:.72rem;line-height:1.55;color:#6b6c60}
+
+/* Menú móvil simplificado y botón de música claro */
+.music-nav-button{width:auto;height:34px;gap:5px;padding:0 8px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.music-nav-label{font-size:.58rem;font-weight:500}
+@media(max-width:759px){
+  .site-nav{padding-left:12px}
+  .site-nav-links{gap:0}
+  .site-nav-links a{padding:10px 5px;font-size:.5rem;letter-spacing:.07em}
+  .music-nav-label{display:none}
+  .music-nav-button{padding:0 6px;font-size:.8rem}
+}
