@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const storyImages = import.meta.glob("../../data/public/nosotros/*.{jpg,jpeg,png,webp,avif}", {
+const storyImages = import.meta.glob("../../data/gallery/*.webp", {
   eager: true,
   query: "?url",
   import: "default"

@@ -1,10 +1,10 @@
 import { wedding } from "../data/weddingData";
 
 const infoIllustrations = {
-  parking: `${import.meta.env.BASE_URL}emoticono%20parking.png`,
-  autobus: `${import.meta.env.BASE_URL}emoticono%20bus.png`,
-  alojamiento: `${import.meta.env.BASE_URL}emoticono%20chiscon.png`,
-  dresscode: `${import.meta.env.BASE_URL}emoticono%20traje.png`
+  parking: `${import.meta.env.BASE_URL}emoticono-parking.webp`,
+  autobus: `${import.meta.env.BASE_URL}emoticono-bus.webp`,
+  alojamiento: `${import.meta.env.BASE_URL}emoticono-chiscon.webp`,
+  dresscode: `${import.meta.env.BASE_URL}emoticono-traje.webp`
 };
 
 export function Info() {

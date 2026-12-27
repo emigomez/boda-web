@@ -67,6 +67,12 @@ Para configurar otra hoja:
 
 Si `formEndpoint` queda vacío, el formulario guarda las respuestas únicamente en `localStorage` del navegador.
 
+El formulario pide también nombres de acompañantes, habitación en El Chiscón y si el autobús se usará a la ida, a la vuelta o a ambas. Al enviar genera un ID y comprueba en la hoja que la respuesta ha quedado registrada antes de mostrar el éxito; por eso, tras actualizar `docs/google-sheets-rsvp.gs`, hay que volver a desplegar el Apps Script como aplicación web antes de enviar la web a los invitados.
+
+## Imágenes
+
+Las fotos de `data/gallery/` y las ilustraciones se sirven en WebP con un lado máximo de 1600 px (900 px las ilustraciones de información). El workflow `Optimize images` aplica `scripts/optimize_images.py` en la rama `muse` cuando cambian los recursos públicos.
+
 ## Estructura
 
 ```text

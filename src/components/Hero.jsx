@@ -3,7 +3,7 @@ export function Hero() {
 
   return (
     <section id="top" className="hero">
-      <img className="hero-image" src={`${import.meta.env.BASE_URL}portada.png`} alt="" />
+      <img className="hero-image" src={`${import.meta.env.BASE_URL}portada.webp`} alt="" />
       <div className="confetti" aria-hidden="true">
         {Array.from({ length: 18 }, (_, index) => <span key={index} />)}
       </div>

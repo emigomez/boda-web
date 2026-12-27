@@ -15,7 +15,6 @@ export function MusicPlayer() {
     audio.addEventListener("play", handlePlay);
     audio.addEventListener("pause", handlePause);
 
-    audio.play().catch(() => setIsPlaying(false));
 
     return () => {
       audio.removeEventListener("play", handlePlay);
@@ -36,7 +35,7 @@ export function MusicPlayer() {
 
   return (
     <div className="music-player">
-      <audio ref={audioRef} src={audioPath} preload="auto" />
+      <audio ref={audioRef} src={audioPath} preload="none" />
       <button
         type="button"
         className="music-button"
