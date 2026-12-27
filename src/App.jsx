@@ -50,6 +50,7 @@ export default function App() {
           <a href="#info">Info</a>
           <a href="#gift">Regalo</a>
           <a href="#rsvp">Confirmar</a>
+          <MusicPlayer />
         </div>
       </nav>
       <Hero />
@@ -66,7 +67,6 @@ export default function App() {
       <div className="line-art section-divider" aria-hidden="true">✦</div>
       <RSVP />
       <Footer />
-      <MusicPlayer />
     </>
   );
 }

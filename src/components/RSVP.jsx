@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { wedding } from "../data/weddingData";
 
 const initial = {
@@ -34,6 +34,11 @@ export function RSVP() {
   const [form, setForm] = useState(initial);
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
+  const statusRef = useRef(null);
+
+  useEffect(() => {
+    if (status) statusRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [status]);
 
   function update(e) {
     setStatus("");
@@ -123,7 +128,6 @@ export function RSVP() {
       }
 
       setStatus({ type: "success", message: "¡Respuesta recibida correctamente! Gracias por confirmarnos." });
-      setForm(initial);
     } catch (error) {
       const reason = error instanceof Error && error.message
         ? ` Motivo: ${error.message}.`
@@ -137,6 +141,16 @@ export function RSVP() {
   return (
     <section id="rsvp" className="rsvp section">
       <h2>Asistencia</h2>
+      {status?.type === "success" ? (
+        <div className="rsvp-success" ref={statusRef} role="status">
+          <span className="form-status-icon" aria-hidden="true">✓</span>
+          <strong>¡Todo enviado!</strong>
+          <span>{status.message}</span>
+          <button className="button" type="button" onClick={() => { setForm(initial); setStatus(""); }}>
+            Enviar otra respuesta
+          </button>
+        </div>
+      ) : (
       <form onSubmit={submit}>
         <label className="rsvp-field">
           <span>Nombre y apellidos *</span>
@@ -227,8 +241,8 @@ export function RSVP() {
           <span>Mensaje para la pareja</span>
           <textarea name="message" value={form.message} onChange={update} placeholder="Escribe tu mensaje" aria-label="Mensaje" />
         </label>
-        {status && (
-          <div className={`form-status form-status-${status.type}`} role={status.type === "error" ? "alert" : "status"}>
+        {status && status.type !== "success" && (
+          <div ref={statusRef} className={`form-status form-status-${status.type}`} role="alert">
             <span className="form-status-icon" aria-hidden="true">{status.type === "error" ? "!" : "✓"}</span>
             <strong>{status.title || (status.type === "error" ? "Revisa esto" : "¡Todo enviado!")}</strong>
             <span>{status.message}</span>
@@ -238,6 +252,7 @@ export function RSVP() {
           {sending ? "ENVIANDO…" : "ENVIAR"}
         </button>
       </form>
+      )}
       <p className="form-note">* Por favor, confirma tu asistencia antes del {wedding.rsvpDeadline}.</p>
     </section>
   );

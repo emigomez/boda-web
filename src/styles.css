@@ -54,3 +54,11 @@
 a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .site-nav-links a{white-space:nowrap}
 @media(max-width:759px){.site-nav-links a{padding-inline:6px;font-size:.52rem}}
+
+.timeline-note{margin:22px auto 0;font-size:.72rem;opacity:.65}
+.info-strong{margin-top:12px!important;max-width:300px;font-size:.8rem!important;line-height:1.65;opacity:1!important;color:#f3e3c2}
+.music-nav{display:inline-flex;align-items:center}
+.music-nav-button{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;background:transparent;color:var(--wine);cursor:pointer;font-size:1.05rem}
+.rsvp-success{max-width:650px;margin:42px auto 0;padding:48px 32px;display:grid;justify-items:center;gap:14px;background:rgba(255,255,255,.55);border:1px solid var(--line);box-shadow:0 24px 70px rgba(40,38,30,.06)}
+.rsvp-success strong{font-family:"Cormorant Garamond",serif;font-size:1.8rem;font-weight:500}
+.rsvp-success .button{margin-top:10px}

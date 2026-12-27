@@ -29,8 +29,8 @@ export const wedding = {
   ],
   info: [
     { id: "parking", title: "Parking", text: "La finca tiene parking de sobra para todos los invitados."},
-    { id: "autobus", title: "Autobús", text: "El autobús estará disponible para ida y vuelta desde:", stops: ["Plaza de Toros de Colmenar Viejo", "Ayuntamiento de Tres Cantos"], detail: "Confirmaremos los horarios más adelante. La vuelta será después de la fiesta, cuando todo termine" },
-    { id: "alojamiento", title: "Alojamiento", text: "Nuestra propuesta es el Gran Hostal El Chiscón, en Colmenar Viejo. Nosotros gestionamos la reserva y el pago lo hacéis directamente al llegar.", detail: "Los precios incluyen desayuno.", stops: ["Habitación individual: 45 €", "Habitación doble: 65 €", "Habitación triple: 75 €"], link: "https://granhostalelchiscon.com/" },
+    { id: "autobus", title: "Autobús", text: "El autobús estará disponible para ida y vuelta desde:", stops: ["Plaza de Toros de Colmenar Viejo", "Ayuntamiento de Tres Cantos"], detail: "Confirmaremos los horarios de ida más adelante.", detailStrong: "La vuelta será en un único horario, al finalizar toda la boda, después de la fiesta (previsto sobre las 5:00 de la mañana; se confirmará más adelante)." },
+    { id: "alojamiento", title: "Alojamiento", text: "Nuestra propuesta es el Gran Hostal El Chiscón, en Colmenar Viejo. Las reservas las llevo yo (Emilio): cualquier cosa sobre el alojamiento, comentádmela directamente a mí. El pago lo hacéis directamente al llegar.", detail: "Los precios incluyen desayuno.", stops: ["Habitación individual: 45 €", "Habitación doble: 65 €", "Habitación triple: 75 €"], link: "https://granhostalelchiscon.com/" },
     { id: "dresscode", title: "Dress code", text: "Elegante. Evitad el blanco y los tonos beige, reservados para la novia." }
   ],
   rsvpDeadline: "31 de mayo de 2027",
