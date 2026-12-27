@@ -37,7 +37,7 @@ export const wedding = {
   gift: {
     title: "Regalo",
     text: "Vuestra presencia es nuestro mejor regalo. Si además queréis acompañarnos con un detalle, os dejamos aquí los datos de nuestra cuenta.",
-    holders: ["Maria Camila Maldonado Jimenez", "Emilio Gómez García"],
+    holders: ["Emilio Gómez García"],
     iban: "ES78 2085 9274 4503 3054 1169"
   },
   formEndpoint: "https://script.google.com/macros/s/AKfycbymOjvIgl5I7-Zti0diNIP_nkeubr6UB1rbW8JEaZiz3rm9bm9NkaaiSkG7AwzmNDyoKg/exec"

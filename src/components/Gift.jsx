@@ -25,10 +25,11 @@ export function Gift() {
       </button>
       {open && (
         <div className="gift-details" id="gift-details">
-          <span className="gift-label">Titulares</span>
+          <span className="gift-label">Titular</span>
           {wedding.gift.holders.map((holder) => <span key={holder}>{holder}</span>)}
           <span className="gift-label">IBAN</span>
           <span>{wedding.gift.iban}</span>
+          <small className="gift-note">La cuenta está a nombre de Emilio: poned ese nombre como beneficiario aunque seáis familia de Camila, para que el banco no os dé aviso de nombre no coincidente.</small>
           <button className="copy-iban" type="button" onClick={copyIban} aria-live="polite">
             {copied ? "IBAN copiado ✓" : "Copiar IBAN"}
           </button>
