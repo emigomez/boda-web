@@ -81,7 +81,7 @@ export function RSVP() {
     if (form.attendance === "Sí" && !form.hotel) missingFields.push("si queréis habitación en El Chiscón");
 
     if (missingFields.length > 0) {
-      setStatus({ type: "error", message: `Falta completar: ${missingFields.join(", ")}.` });
+      setStatus({ type: "error", title: "¡Falta algo!", message: `Falta completar: ${missingFields.join(", ")}.` });
       return;
     }
 
@@ -104,6 +104,7 @@ export function RSVP() {
         if (!confirmed) {
           setStatus({
             type: "error",
+            title: "Sin confirmar",
             message: "Hemos enviado tu respuesta, pero no hemos podido confirmarla. No la envíes otra vez: escríbenos y lo comprobamos."
           });
           return;
@@ -120,7 +121,7 @@ export function RSVP() {
       const reason = error instanceof Error && error.message
         ? ` Motivo: ${error.message}.`
         : " Revisa tu conexión a Internet.";
-      setStatus({ type: "error", message: `No se ha podido enviar la respuesta. Inténtalo de nuevo.${reason}` });
+      setStatus({ type: "error", title: "No se envió", message: `No se ha podido enviar la respuesta. Inténtalo de nuevo.${reason}` });
     } finally {
       setSending(false);
     }
@@ -132,7 +133,7 @@ export function RSVP() {
       <form onSubmit={submit}>
         <label className="rsvp-field">
           <span>Nombre y apellidos *</span>
-          <input name="name" value={form.name} onChange={update} placeholder="Escribe tu nombre y apellidos" aria-label="Nombre y apellidos" aria-required="true" />
+          <input name="name" value={form.name} onChange={update} placeholder="Escribe tu nombre y apellidos" autoComplete="name" aria-label="Nombre y apellidos" aria-required="true" />
         </label>
         <label className="rsvp-field">
           <span>¿Vas a venir? *</span>
@@ -217,7 +218,7 @@ export function RSVP() {
         {status && (
           <div className={`form-status form-status-${status.type}`} role={status.type === "error" ? "alert" : "status"}>
             <span className="form-status-icon" aria-hidden="true">{status.type === "error" ? "!" : "✓"}</span>
-            <strong>{status.type === "error" ? "¡Falta algo!" : "¡Todo enviado!"}</strong>
+            <strong>{status.title || (status.type === "error" ? "Revisa esto" : "¡Todo enviado!")}</strong>
             <span>{status.message}</span>
           </div>
         )}

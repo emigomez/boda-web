@@ -14,7 +14,7 @@ const photos = Object.entries(storyImages)
 
     return {
       src,
-      alt: `Foto de ${title}`,
+      alt: "Camila y Emilio",
       caption: title.charAt(0).toUpperCase() + title.slice(1)
     };
   });
@@ -162,7 +162,7 @@ export function OurStory() {
         <div className="story-carousel-track">
           {carouselPhotos.map((photo, index) => (
             <figure className="story-slide" key={`${photo.src}-${index}`}>
-              <img src={photo.src} alt={photo.alt} loading="lazy" />
+              <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" draggable="false" />
             </figure>
           ))}
         </div>
