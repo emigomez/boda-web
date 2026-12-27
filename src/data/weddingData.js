@@ -1,5 +1,3 @@
-const imagePath = (filename) => `${import.meta.env.BASE_URL}${filename}`;
-
 export const wedding = {
   couple: "Camila 🤍 Emilio",
   bride: "Camila",
@@ -14,19 +12,12 @@ export const wedding = {
       { year: "Hace 1 año", title: "Nuestro lugar", text: "Con el apoyo enorme de nuestras familias, conseguimos comprarnos nuestro piso. Un espacio propio para seguir creciendo." },
       { year: "Hoy", title: "Una familia de cinco", text: "Kora, Ekko y Maki completan el equipo." }
     ],
-    photos: [
-      { src: imagePath("nosotros-costa.jpg"), alt: "Camila y Emilio junto al mar", caption: "Perdernos para encontrarnos" },
-      { src: imagePath("nosotros-venecia.jpg"), alt: "Camila y Emilio viajando por una ciudad", caption: "Viajar siempre juntos" },
-      { src: imagePath("nosotros-egipto.jpg"), alt: "Camila y Emilio descubriendo un lugar nuevo", caption: "Curiosidad por el mundo" },
-      { src: imagePath("nosotros-aventura.jpg"), alt: "Camila y Emilio en una aventura", caption: "Historias que contar" },
-      { src: imagePath("nosotros-kora.jpg"), alt: "Camila y Emilio con Kora", caption: "La pedida" }
-    ],
   },
   venue: {
     name: "Finca Etxemendi",
-    place: "San Agustín del Guadalix, Madrid",
-    address: "Ctra. de Colmenar, km 4.200, 28750 San Agustín del Guadalix, Madrid",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Finca+Etxemendi+San+Agustin+del+Guadalix",
+    place: "San Agustín de Guadalix, Madrid",
+    address: "Ctra. de Colmenar, km 4.200, 28750 San Agustín de Guadalix, Madrid",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Finca+Etxemendi+San+Agustin+de+Guadalix",
     note: "Aquí disfrutaremos de la boda. Celebraremos la ceremonia civil, el cóctel, la cena y la fiesta.",
     natureNote: "Una casa de campo rodeada de árboles, el lugar perfecto para celebrar juntos."
   },
@@ -40,7 +31,7 @@ export const wedding = {
     { id: "parking", title: "Parking", text: "La finca tiene parking de sobra para todos los invitados."},
     { id: "autobus", title: "Autobús", text: "El autobús estará disponible para ida y vuelta desde:", stops: ["Plaza de Toros de Colmenar Viejo", "Ayuntamiento de Tres Cantos"], detail: "Confirmaremos los horarios más adelante. La vuelta será después de la fiesta, cuando todo termine" },
     { id: "alojamiento", title: "Alojamiento", text: "Nuestra propuesta es el Gran Hostal El Chiscón, en Colmenar Viejo. Nosotros gestionamos la reserva y el pago lo hacéis directamente al llegar.", detail: "Los precios incluyen desayuno.", stops: ["Habitación individual: 45 €", "Habitación doble: 65 €", "Habitación triple: 75 €"], link: "https://granhostalelchiscon.com/" },
-    { id: "dresscode", title: "Dress code", text: "Evitad el blanco y los tonos beige." }
+    { id: "dresscode", title: "Dress code", text: "Elegante. Evitad el blanco y los tonos beige, reservados para la novia." }
   ],
   rsvpDeadline: "31 de mayo de 2027",
   gift: {

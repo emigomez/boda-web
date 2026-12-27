@@ -3,7 +3,8 @@ export function Hero() {
 
   return (
     <section id="top" className="hero">
-      <img className="hero-image" src={`${import.meta.env.BASE_URL}portada.png`} alt="" />
+      <h1 className="sr-only">Camila y Emilio — 3 de julio de 2027</h1>
+      <img className="hero-image" src={`${import.meta.env.BASE_URL}portada.webp`} alt="" fetchPriority="high" decoding="async" />
       <div className="confetti" aria-hidden="true">
         {Array.from({ length: 18 }, (_, index) => <span key={index} />)}
       </div>
