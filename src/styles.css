@@ -62,3 +62,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offse
 .rsvp-success{max-width:650px;margin:42px auto 0;padding:48px 32px;display:grid;justify-items:center;gap:14px;background:rgba(255,255,255,.55);border:1px solid var(--line);box-shadow:0 24px 70px rgba(40,38,30,.06)}
 .rsvp-success strong{font-family:"Cormorant Garamond",serif;font-size:1.8rem;font-weight:500}
 .rsvp-success .button{margin-top:10px}
+
+/* Carrusel simple y nativo para móvil */
+.story-carousel{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+.story-carousel::after{content:none}
+.story-carousel-track{gap:12px;padding-inline:4px}
+.story-slide{flex:0 0 min(82vw,430px);aspect-ratio:4/5;scroll-snap-align:center}
+.story-carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px;font-size:.72rem;letter-spacing:.12em}
+.story-carousel-controls button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.7);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.story-carousel-controls button:disabled{opacity:.35;cursor:default}

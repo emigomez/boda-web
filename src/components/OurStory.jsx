@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 const storyImages = import.meta.glob("../../data/gallery/*.webp", {
   eager: true,
@@ -8,134 +8,32 @@ const storyImages = import.meta.glob("../../data/gallery/*.webp", {
 
 const photos = Object.entries(storyImages)
   .sort(([first], [second]) => first.localeCompare(second))
-  .map(([path, src]) => {
-    const filename = path.split("/").pop().replace(/\.[^.]+$/, "");
-    const title = filename.replace(/^nosotros[-_]?/i, "").replace(/[-_]+/g, " ");
-
-    return {
-      src,
-      alt: "Camila y Emilio",
-      caption: title.charAt(0).toUpperCase() + title.slice(1)
-    };
-  });
+  .map(([, src]) => ({ src, alt: "Camila y Emilio" }));
 
 export function OurStory() {
-  const carouselPhotos = photos.length > 1 ? [...photos, ...photos, ...photos] : photos;
   const [activePhoto, setActivePhoto] = useState(0);
   const carouselRef = useRef(null);
-  const cycleWidthRef = useRef(0);
-  const isAdjustingRef = useRef(false);
-  const dragRef = useRef(null);
 
-  const handlePointerDown = (event) => {
-    if (!event.isPrimary || event.button > 0) return;
-
-    dragRef.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startScrollLeft: carouselRef.current.scrollLeft,
-      isDragging: false
-    };
-    carouselRef.current.setPointerCapture(event.pointerId);
-  };
-
-  const handlePointerMove = (event) => {
-    const drag = dragRef.current;
+  // Carrusel nativo: deslizar con el dedo o la rueda, sin arrastre manual.
+  function handleScroll() {
     const carousel = carouselRef.current;
-    if (!drag || drag.pointerId !== event.pointerId || !carousel) return;
+    if (!carousel) return;
+    const slide = carousel.querySelector(".story-slide");
+    if (!slide) return;
+    const step = slide.offsetWidth + 12;
+    const index = Math.round(carousel.scrollLeft / step);
+    setActivePhoto(Math.min(Math.max(index, 0), photos.length - 1));
+  }
 
-    const distance = event.clientX - drag.startX;
-    if (!drag.isDragging && Math.abs(distance) < 8) return;
-
-    drag.isDragging = true;
-    event.preventDefault();
-    carousel.scrollLeft = drag.startScrollLeft - distance;
-  };
-
-  const handlePointerUp = (event) => {
-    const drag = dragRef.current;
+  function goTo(index) {
     const carousel = carouselRef.current;
-    if (!drag || drag.pointerId !== event.pointerId || !carousel) return;
-
-    if (drag.isDragging) {
-      const slides = carousel.querySelectorAll(".story-slide");
-      const closestSlide = [...slides].reduce((closest, slide) => (
-        Math.abs(slide.offsetLeft - carousel.scrollLeft) < Math.abs(closest.offsetLeft - carousel.scrollLeft)
-          ? slide
-          : closest
-      ), slides[0]);
-      closestSlide?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
-    }
-
-    carousel.releasePointerCapture(event.pointerId);
-    dragRef.current = null;
-  };
-
-  useEffect(() => {
-    const carousel = carouselRef.current;
-    if (!carousel || photos.length < 2) return undefined;
-
-    const updateCycle = (preservePosition = false) => {
-      const slides = carousel.querySelectorAll(".story-slide");
-      if (slides.length < photos.length * 2) return;
-
-      const slideWidth = carousel.clientWidth - (window.innerWidth < 760 ? 16 : 0);
-      slides.forEach((slide) => {
-        slide.style.flexBasis = `${slideWidth}px`;
-      });
-
-      const cycleWidth = slides[photos.length].offsetLeft - slides[0].offsetLeft;
-      const previousCycle = cycleWidthRef.current;
-      cycleWidthRef.current = cycleWidth;
-
-      if (!preservePosition || !previousCycle) {
-        carousel.style.scrollBehavior = "auto";
-        carousel.scrollLeft = cycleWidth;
-      } else {
-        carousel.scrollLeft += cycleWidth - previousCycle;
-      }
-      requestAnimationFrame(() => {
-        carousel.style.scrollBehavior = "";
-      });
-    };
-
-    const handleScroll = () => {
-      if (isAdjustingRef.current || !cycleWidthRef.current) return;
-
-      const cycleWidth = cycleWidthRef.current;
-      if (carousel.scrollLeft < cycleWidth * .5 || carousel.scrollLeft > cycleWidth * 2.5) {
-        isAdjustingRef.current = true;
-        carousel.style.scrollBehavior = "auto";
-        carousel.scrollLeft += carousel.scrollLeft < cycleWidth * .5 ? cycleWidth : -cycleWidth;
-        requestAnimationFrame(() => {
-          carousel.style.scrollBehavior = "";
-          isAdjustingRef.current = false;
-        });
-      }
-
-      const slides = carousel.querySelectorAll(".story-slide");
-      let closestIndex = 0;
-      let closestDistance = Infinity;
-      slides.forEach((slide, index) => {
-        const distance = Math.abs(slide.offsetLeft - carousel.scrollLeft);
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closestIndex = index;
-        }
-      });
-      setActivePhoto(closestIndex % photos.length);
-    };
-
-    updateCycle();
-    const observer = new ResizeObserver(() => updateCycle(true));
-    observer.observe(carousel);
-    carousel.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      carousel.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+    if (!carousel) return;
+    const slide = carousel.querySelector(".story-slide");
+    if (!slide) return;
+    const step = slide.offsetWidth + 12;
+    const target = Math.min(Math.max(index, 0), photos.length - 1);
+    carousel.scrollTo({ left: target * step, behavior: "smooth" });
+  }
 
   return (
     <section id="nosotros" className="story section">
@@ -152,30 +50,25 @@ export function OurStory() {
 
       <div
         className="story-carousel"
-        aria-label="Galería de nuestra historia"
+        aria-label="Galería de nuestra historia. Desliza para ver más fotos."
         ref={carouselRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
+        onScroll={handleScroll}
       >
         <div className="story-carousel-track">
-          {carouselPhotos.map((photo, index) => (
-            <figure className="story-slide" key={`${photo.src}-${index}`}>
+          {photos.map((photo) => (
+            <figure className="story-slide" key={photo.src}>
               <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" draggable="false" />
             </figure>
           ))}
         </div>
       </div>
       {photos.length > 1 && (
-        <div className="story-carousel-status" aria-live="polite">
-          <span>{activePhoto + 1} / {photos.length}</span>
-          <span className="story-carousel-progress" aria-hidden="true">
-            <span style={{ width: `${((activePhoto + 1) / photos.length) * 100}%` }} />
-          </span>
+        <div className="story-carousel-controls">
+          <button type="button" onClick={() => goTo(activePhoto - 1)} disabled={activePhoto === 0} aria-label="Foto anterior">←</button>
+          <span aria-live="polite">{activePhoto + 1} / {photos.length}</span>
+          <button type="button" onClick={() => goTo(activePhoto + 1)} disabled={activePhoto === photos.length - 1} aria-label="Foto siguiente">→</button>
         </div>
       )}
-
     </section>
   );
 }
