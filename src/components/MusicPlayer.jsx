@@ -15,10 +15,21 @@ export function MusicPlayer() {
     audio.addEventListener("play", handlePlay);
     audio.addEventListener("pause", handlePause);
 
+    // La música suena siempre: intento al entrar y, si el navegador lo
+    // bloquea, arranca con el primer toque o tecla en cualquier sitio.
+    const startOnInteraction = () => {
+      if (audio.paused) audio.play().catch(() => {});
+    };
+    audio.play().catch(() => {});
+    document.addEventListener("pointerdown", startOnInteraction);
+    document.addEventListener("keydown", startOnInteraction);
+
 
     return () => {
       audio.removeEventListener("play", handlePlay);
       audio.removeEventListener("pause", handlePause);
+      document.removeEventListener("pointerdown", startOnInteraction);
+      document.removeEventListener("keydown", startOnInteraction);
     };
   }, []);
 
@@ -35,7 +46,7 @@ export function MusicPlayer() {
 
   return (
     <div className="music-player">
-      <audio ref={audioRef} src={audioPath} preload="none" />
+      <audio ref={audioRef} src={audioPath} preload="auto" autoPlay loop />
       <button
         type="button"
         className="music-button"

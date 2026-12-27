@@ -46,9 +46,10 @@ export default function App() {
         <a href="#top" className="site-nav-mark" aria-label="Volver al inicio">C <span>♥</span> E</a>
         <div className="site-nav-links">
           <a href="#nosotros">Nosotros</a>
-          <a href="#venue">Info</a>
+          <a href="#venue">Lugar</a>
+          <a href="#info">Info</a>
           <a href="#gift">Regalo</a>
-          <a href="#rsvp">RSVP</a>
+          <a href="#rsvp">Confirmar</a>
         </div>
       </nav>
       <Hero />

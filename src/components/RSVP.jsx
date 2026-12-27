@@ -4,7 +4,7 @@ import { wedding } from "../data/weddingData";
 const initial = {
   name: "", attendance: "", companion: "", companionNames: "",
   adults: "", children: "", allergies: "", bus: "", busTrip: "",
-  hotel: "", song: "", message: ""
+  hotel: "", hotelPeople: "", song: "", message: ""
 };
 
 function confirmSubmission(endpoint, submissionId) {
@@ -47,12 +47,16 @@ export function RSVP() {
       nextForm.bus = "";
       nextForm.busTrip = "";
       nextForm.hotel = "";
+      nextForm.hotelPeople = "";
       nextForm.song = "";
     }
     if (e.target.name === "companion" && e.target.value === "No") {
       nextForm.companionNames = "";
       nextForm.adults = "";
       nextForm.children = "";
+    }
+    if (e.target.name === "hotel" && e.target.value === "No") {
+      nextForm.hotelPeople = "";
     }
     if (e.target.name === "bus" && e.target.value === "No") {
       nextForm.busTrip = "";
@@ -79,6 +83,9 @@ export function RSVP() {
       missingFields.push("si usarás el autobús a la ida, a la vuelta o a ambas");
     }
     if (form.attendance === "Sí" && !form.hotel) missingFields.push("si queréis habitación en El Chiscón");
+    if (form.attendance === "Sí" && form.hotel === "Sí" && Number(form.hotelPeople || 0) < 1) {
+      missingFields.push("cuántas personas dormiréis en El Chiscón");
+    }
 
     if (missingFields.length > 0) {
       setStatus({ type: "error", title: "¡Falta algo!", message: `Falta completar: ${missingFields.join(", ")}.` });
@@ -199,12 +206,17 @@ export function RSVP() {
               <span>¿Queréis que os reservemos habitación en El Chiscón? *</span>
               <select name="hotel" value={form.hotel} onChange={update} aria-label="Habitación en El Chiscón" aria-required="true">
                 <option value="">Selecciona una opción</option>
+                <option value="Sí">Sí</option>
                 <option value="No">No</option>
-                <option value="Sí, individual">Sí, individual</option>
-                <option value="Sí, doble">Sí, doble</option>
-                <option value="Sí, triple">Sí, triple</option>
               </select>
             </label>
+            {form.hotel === "Sí" && (
+              <label className="rsvp-field">
+                <span>¿Cuántas personas dormiréis? *</span>
+                <input name="hotelPeople" type="number" min="1" max="10" inputMode="numeric" value={form.hotelPeople} onChange={update} placeholder="Ej.: 2" aria-label="Número de personas que dormirán en El Chiscón" aria-required="true" />
+                <small className="rsvp-hint">Cuenta a todas las personas que dormirán, incluidos los niños. Si dormís tu pareja y tú, pon 2; si sois 4 con los niños, pon 4. Del tipo de habitación nos encargamos nosotros.</small>
+              </label>
+            )}
             <label className="rsvp-field">
               <span>Canción que no puede faltar</span>
               <input name="song" value={form.song} onChange={update} placeholder="Escribe una canción" aria-label="Canción que no puede faltar" />
