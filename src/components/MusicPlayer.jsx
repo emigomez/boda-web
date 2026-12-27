@@ -58,7 +58,11 @@ export function MusicPlayer() {
         aria-label={isPlaying ? "Pausar música" : "Reproducir música"}
         title={isPlaying ? "Pausar música" : "Reproducir música"}
       >
-        <span aria-hidden="true">{isPlaying ? "❚❚" : "▶"}</span>
+        {isPlaying ? (
+          <svg className="music-svg" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" fill="currentColor" /><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor" /></svg>
+        ) : (
+          <svg className="music-svg" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2 L13 8 L4 14 Z" fill="currentColor" /></svg>
+        )}
         <span className="music-nav-label">Música</span>
       </button>
     </span>
