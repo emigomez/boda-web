@@ -71,3 +71,5 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offse
 .story-carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px;font-size:.72rem;letter-spacing:.12em}
 .story-carousel-controls button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.7);color:var(--ink);font-size:1.1rem;cursor:pointer}
 .story-carousel-controls button:disabled{opacity:.35;cursor:default}
+
+.gift-note{font-size:.72rem;line-height:1.55;color:#6b6c60}
