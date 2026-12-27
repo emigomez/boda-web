@@ -49,7 +49,7 @@ export function MusicPlayer() {
 
   return (
     <span className="music-nav">
-      <audio ref={audioRef} src={audioPath} preload="auto" autoPlay loop />
+      <audio ref={audioRef} src={audioPath} preload="auto" autoPlay />
       <button
         type="button"
         className="music-nav-button"
