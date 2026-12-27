@@ -45,3 +45,12 @@
 .copy-iban{justify-self:center;margin-top:12px;padding:10px 18px;border:1px solid var(--gold);border-radius:2px;background:transparent;color:var(--wine);cursor:pointer;font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s}
 .copy-iban:hover,.copy-iban:focus-visible{background:var(--wine);color:#fff}
 .rsvp .submit:disabled{opacity:.55;cursor:wait;transform:none}
+
+/* Anclas fiables y sin saltos de maquetación al cargar imágenes */
+.section,.hero{scroll-margin-top:84px}
+.venue-image{aspect-ratio:3/2;object-fit:contain}
+.timeline-image{aspect-ratio:2/3;object-fit:contain}
+.rsvp-hint{font-size:.72rem;line-height:1.55;color:#6b6c60}
+a:focus-visible,button:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.site-nav-links a{white-space:nowrap}
+@media(max-width:759px){.site-nav-links a{padding-inline:6px;font-size:.52rem}}

@@ -13,6 +13,7 @@ const HEADERS = [
   "Nombres de acompañantes",
   "Habitación El Chiscón",
   "Autobús ida/vuelta",
+  "Personas El Chiscón",
   "ID de envío"
 ];
 
@@ -55,6 +56,7 @@ function doPost(e) {
       data.companionNames || "",
       data.hotel || "",
       data.busTrip || "",
+      data.hotelPeople || "",
       data.submissionId || ""
     ]);
 
