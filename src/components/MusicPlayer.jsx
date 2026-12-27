@@ -45,24 +45,18 @@ export function MusicPlayer() {
   };
 
   return (
-    <div className="music-player">
+    <span className="music-nav">
       <audio ref={audioRef} src={audioPath} preload="auto" autoPlay loop />
       <button
         type="button"
-        className="music-button"
+        className="music-nav-button"
         onClick={toggleMusic}
         aria-pressed={isPlaying}
         aria-label={isPlaying ? "Pausar música" : "Reproducir música"}
         title={isPlaying ? "Pausar música" : "Reproducir música"}
       >
-        {isPlaying ? (
-          <span className="music-icon music-pause" aria-hidden="true">Ⅱ</span>
-        ) : (
-          <span className="music-icon" aria-hidden="true">♫</span>
-        )}
-        <span>{isPlaying ? "Pausar" : "Reproducir"}</span>
+        <span className="music-icon" aria-hidden="true">{isPlaying ? "♫" : "♪"}</span>
       </button>
-      <span className="music-label">Nuestra canción</span>
-    </div>
+    </span>
   );
 }

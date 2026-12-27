@@ -24,6 +24,7 @@ export function Info() {
               </ul>
             )}
             {item.detail && <small>{item.detail}</small>}
+            {item.detailStrong && <p className="info-strong"><strong>{item.detailStrong}</strong></p>}
             {item.link && item.link.startsWith("#") && <a href={item.link}>Ver detalles</a>}
             {item.link && item.link.startsWith("http") && <a href={item.link} target="_blank" rel="noopener noreferrer">Visitar web</a>}
           </article>
